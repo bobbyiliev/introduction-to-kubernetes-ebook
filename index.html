@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to Kubernetes, a free eBook by Bobby Iliev</title>
+  <meta name="description" content="A free, open-source eBook that teaches you Kubernetes. Build a cluster on your own computer with kind and deploy a real app, from Pods to Helm, GitOps and the cloud.">
+  <link rel="canonical" href="https://k8s.bobby.sh/">
+  <meta property="og:type" content="book">
+  <meta property="og:url" content="https://k8s.bobby.sh/">
+  <meta property="og:title" content="Introduction to Kubernetes">
+  <meta property="og:description" content="A free, open-source eBook that teaches you Kubernetes. Build a cluster on your own computer with kind and deploy a real app, from Pods to Helm, GitOps and the cloud.">
+  <meta property="og:image" content="https://k8s.bobby.sh/ebook/cover/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@bobbyiliev_">
+  <meta name="twitter:title" content="Introduction to Kubernetes">
+  <meta name="twitter:description" content="A free, open-source eBook that teaches you Kubernetes. Build a cluster on your own computer with kind and deploy a real app, from Pods to Helm, GitOps and the cloud.">
+  <meta name="twitter:image" content="https://k8s.bobby.sh/ebook/cover/social.jpg">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0c0d'/%3E%3Cpath d='M16 6l8.7 5v10L16 26l-8.7-5V11z' fill='none' stroke='%232ec4b6' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%232ec4b6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c0d;
+      --bg-raised: #141416;
+      --line: #26262a;
+      --text: #f2efe8;
+      --muted: #a9a6a0;
+      --accent: #2ec4b6;
+      --accent-hover: #5ad6ca;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: var(--mono); }
+    .label {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin: 0 0 16px;
+    }
+
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { font-family: var(--mono); font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+    nav .icon { display: inline-flex; width: 22px; height: 22px; }
+    nav .icon svg { width: 100%; height: 100%; }
+
+    .hero {
+      background:
+        radial-gradient(circle at 25% 30%, #17171a 0, transparent 60%),
+        radial-gradient(circle, #1c1c1e 1.2px, transparent 1.3px) 0 0 / 32px 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+    h1 { margin: 0 0 24px; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; }
+    h1 .small { display: block; font-size: clamp(32px, 4.4vw, 52px); }
+    h1 .big { display: block; font-size: clamp(48px, 7.4vw, 88px); color: var(--accent); }
+    .lead { font-size: 20px; color: #c9c6bf; max-width: 34em; margin: 0 0 32px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 22px; border-radius: 8px;
+      font-weight: 600; font-size: 16px; text-decoration: none;
+      border: 1px solid var(--line);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #0c0c0d; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-ghost:hover { border-color: var(--muted); }
+    .facts { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0; }
+    .cover { justify-self: center; width: 100%; max-width: 380px; }
+    .cover img {
+      display: block; width: 100%; height: auto; border-radius: 6px;
+      border: 1px solid var(--line);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+      transform: rotate(2deg);
+    }
+
+    section { padding: 88px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; }
+    .intro { color: var(--muted); max-width: 40em; margin: 0 0 40px; }
+
+    .learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .learn li { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+    .learn h3 { font-size: 17px; margin: 0 0 6px; }
+    .learn p { margin: 0; font-size: 15px; color: var(--muted); }
+    .learn code { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+
+    .chapters {
+      columns: 2; column-gap: 48px;
+      margin: 0; padding: 0; list-style: none; counter-reset: chapter;
+    }
+    .chapters li { break-inside: avoid; counter-increment: chapter; border-bottom: 1px solid var(--line); }
+    .chapters a { display: flex; gap: 18px; padding: 13px 0; text-decoration: none; }
+    .chapters a::before {
+      content: counter(chapter, decimal-leading-zero);
+      font-family: var(--mono); font-size: 14px; color: var(--muted); padding-top: 2px;
+    }
+    .chapters a:hover { color: var(--accent); }
+
+    .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .download {
+      display: block; padding: 26px; border-radius: 10px; text-decoration: none;
+      background: var(--bg-raised); border: 1px solid var(--line);
+      transition: border-color 0.15s;
+    }
+    .download:hover { border-color: var(--accent); }
+    .download .format { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.1em; }
+    .download h3 { font-size: 20px; margin: 8px 0 6px; }
+    .download p { margin: 0; font-size: 15px; color: var(--muted); }
+    .note { color: var(--muted); font-size: 15px; margin: 24px 0 0; }
+    .note a { color: var(--text); }
+    .note a:hover { color: var(--accent); }
+
+    .sponsors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .sponsor {
+      display: block; padding: 24px; border-radius: 10px; text-decoration: none;
+      border: 1px solid var(--line); transition: border-color 0.15s;
+    }
+    .sponsor-wide { grid-column: 1 / -1; }
+    .sponsor:hover { border-color: var(--muted); }
+    .sponsor h3 { font-size: 18px; margin: 0 0 6px; }
+    .sponsor p { margin: 0; font-size: 15px; color: var(--muted); }
+
+    .author { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    .author p { color: #c9c6bf; margin: 0 0 16px; }
+    .author a { color: var(--text); }
+    .author a:hover { color: var(--accent); }
+    .links { list-style: none; margin: 0; padding: 0; }
+    .links li { border-bottom: 1px solid var(--line); }
+    .links a { display: block; padding: 12px 0; text-decoration: none; }
+
+    footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 64px; gap: 48px; }
+      .cover { max-width: 300px; }
+      .learn, .downloads { grid-template-columns: 1fr 1fr; }
+      .author { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      nav .hide-sm { display: none; }
+      nav { gap: 20px; }
+      section { padding: 64px 0; }
+      .lead { font-size: 18px; }
+      .chapters { columns: 1; }
+      .learn, .downloads, .sponsors { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/"><span>&gt;_</span> k8s.bobby.sh</a>
+      <nav aria-label="Main">
+        <a class="hide-sm" href="#chapters">Chapters</a>
+        <a href="#download">Download</a>
+        <a class="hide-sm" href="#sponsors">Sponsors</a>
+        <a class="icon" href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook" aria-label="The eBook on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <p class="label">&gt;_ Open-source eBook</p>
+          <h1><span class="small">Introduction to</span><span class="big">Kubernetes</span></h1>
+          <p class="lead">A free, hands-on guide to Kubernetes. Build a cluster on your own computer with kind, deploy a real app step by step, and learn to scale, debug and secure it.</p>
+          <div class="buttons">
+            <a class="btn btn-primary" href="#download">Download the free eBook</a>
+            <a class="btn btn-ghost" href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12.02c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12.02C22 6.48 17.52 2 12 2z"/></svg> Star on GitHub</a>
+          </div>
+          <p class="facts">2026 edition · Kubernetes 1.37 · PDF and EPUB · MIT license</p>
+        </div>
+        <div class="cover">
+          <img src="ebook/en/assets/cover.jpg" width="1654" height="2339" alt="Cover of the Introduction to Kubernetes eBook">
+        </div>
+      </div>
+    </div>
+
+    <section id="learn">
+      <div class="wrap">
+        <p class="label">What you will learn</p>
+        <h2>Run your apps on a real cluster</h2>
+        <p class="intro">The book is for developers, system administrators, DevOps engineers and students who know the basics of containers. You deploy one small web app, the notes app, and add to it in every chapter. Every command was run on Kubernetes 1.37 with kind, kubectl and Helm 4, and the output in the book is real.</p>
+        <ul class="learn">
+          <li><h3>Your own cluster</h3><p>Create a cluster with one control plane and two workers on your computer with <code>kind</code>, and learn how its parts work together.</p></li>
+          <li><h3>Workloads</h3><p>Run your app as Pods and Deployments, roll out new versions without downtime, and run Jobs, CronJobs and DaemonSets.</p></li>
+          <li><h3>Networking</h3><p>Connect Pods with Services and DNS, and send traffic from outside the cluster with the Gateway API.</p></li>
+          <li><h3>Config and data</h3><p>Pass settings with ConfigMaps and Secrets, and run PostgreSQL as a StatefulSet with persistent storage.</p></li>
+          <li><h3>Production basics</h3><p>Add health checks and resource limits, scale with the load, and limit access with RBAC and security settings.</p></li>
+          <li><h3>Tools and the cloud</h3><p>Package the app with Helm and Kustomize, deploy from Git with Argo CD, and run it on a managed cluster.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="chapters">
+      <div class="wrap">
+        <p class="label">Table of contents</p>
+        <h2>Chapters</h2>
+        <p class="intro">You can read every chapter online on GitHub, or download the whole book below.</p>
+        <ol class="chapters">
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/001-why-kubernetes.md">Why Kubernetes</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/002-how-kubernetes-works.md">How Kubernetes Works</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/003-your-first-cluster.md">Your First Cluster</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/004-pods.md">Pods</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/005-working-with-kubectl.md">Working with kubectl</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/006-deployments.md">Deployments</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/007-services.md">Services</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/008-configmaps-and-secrets.md">ConfigMaps and Secrets</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/009-storage-and-statefulsets.md">Storage and StatefulSets</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/010-gateway-api.md">Gateway API</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/011-health-checks-and-resources.md">Health Checks and Resources</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/012-scaling.md">Scaling</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/013-jobs-cronjobs-and-daemonsets.md">Jobs, CronJobs and DaemonSets</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/014-helm-and-kustomize.md">Helm and Kustomize</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/015-debugging.md">Debugging</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/016-security.md">Security</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/017-gitops-with-argo-cd.md">GitOps with Argo CD</a></li>
+          <li><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/ebook/en/content/018-a-managed-cluster.md">A Managed Cluster</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <p class="label">Free download</p>
+        <h2>Get the eBook</h2>
+        <p class="intro">The book is free and open source. Pick the format that suits you.</p>
+        <div class="downloads">
+          <a class="download" href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/raw/main/ebook/en/export/introduction-to-kubernetes-light.pdf">
+            <span class="format">PDF</span>
+            <h3>Light theme</h3>
+            <p>Best for printing and for reading during the day.</p>
+          </a>
+          <a class="download" href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/raw/main/ebook/en/export/introduction-to-kubernetes-dark.pdf">
+            <span class="format">PDF</span>
+            <h3>Dark theme</h3>
+            <p>Easier on the eyes on a screen at night.</p>
+          </a>
+          <a class="download" href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/raw/main/ebook/en/export/introduction-to-kubernetes.epub">
+            <span class="format">EPUB</span>
+            <h3>E-reader</h3>
+            <p>For Kindle, Kobo, Apple Books and other e-readers.</p>
+          </a>
+        </div>
+        <p class="note">All versions are on the <a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/releases">releases page</a>.</p>
+      </div>
+    </section>
+
+    <section id="sponsors">
+      <div class="wrap">
+        <p class="label">Sponsors</p>
+        <h2>Thank you to the sponsors</h2>
+        <p class="intro">These companies help keep the book free.</p>
+        <div class="sponsors">
+          <a class="sponsor" href="https://devops-daily.com/">
+            <h3>DevOps Daily</h3>
+            <p>Hands-on DevOps tutorials, simulators, quizzes and a weekly newsletter. A good next step after this book.</p>
+          </a>
+          <a class="sponsor" href="https://m.do.co/c/2a9bba940f39">
+            <h3>DigitalOcean</h3>
+            <p>Managed Kubernetes (DOKS), used in the last chapter of the book, and Linux servers.</p>
+          </a>
+          <a class="sponsor sponsor-wide" href="https://devdojo.com/?ref=bobbyiliev">
+            <h3>DevDojo</h3>
+            <p>Tutorials, courses and a community for web developers.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="author">
+      <div class="wrap author">
+        <div>
+          <p class="label">About the author</p>
+          <h2>Bobby Iliev</h2>
+          <p>I have been working as a Linux DevOps Engineer since 2014. I am a Linux lover and a supporter of open source, and I believe in sharing knowledge.</p>
+          <p>Read my blog at <a href="https://bobbyiliev.com">bobbyiliev.com</a>, follow me on X at <a href="https://x.com/bobbyiliev_">@bobbyiliev_</a>, or <a href="https://www.buymeacoffee.com/bobbyiliev">buy me a coffee</a>.</p>
+        </div>
+        <div>
+          <p class="label">More free eBooks</p>
+          <ul class="links">
+            <li><a href="https://github.com/bobbyiliev/101-linux-commands">101 Linux Commands</a></li>
+            <li><a href="https://github.com/bobbyiliev/introduction-to-git-and-github-ebook">Introduction to Git and GitHub</a></li>
+            <li><a href="https://github.com/bobbyiliev/introduction-to-sql">Introduction to SQL</a></li>
+            <li><a href="https://github.com/bobbyiliev/introduction-to-bash-scripting">Introduction to Bash Scripting</a></li>
+            <li><a href="https://github.com/bobbyiliev/introduction-to-docker-ebook">Introduction to Docker</a></li>
+            <li><a href="https://github.com/bobbyiliev/laravel-tips-and-tricks-ebook">Laravel tips and tricks</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Bobby Iliev. Released under the <a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/LICENSE">MIT license</a>.</span>
+      <span><a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook">GitHub</a> · <a href="https://github.com/bobbyiliev/introduction-to-kubernetes-ebook/blob/main/CONTRIBUTING.md">Contribute</a> · <a href="https://x.com/bobbyiliev_">X</a></span>
+    </div>
+  </footer>
+</body>
+</html>

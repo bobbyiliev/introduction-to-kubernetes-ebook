@@ -9,3 +9,5 @@ google-chrome --headless=new --hide-scrollbars --virtual-time-budget=8000 \
   --window-size=1654,2339 --screenshot=cover.png "file://$PWD/ebook/cover/cover.html"
 magick cover.png -quality 88 -strip -interlace JPEG ebook/en/assets/cover.jpg
 ```
+
+`social.html` is the source of `ebook/cover/social.jpg`, the preview image that sites like X and LinkedIn show for [k8s.bobby.sh](https://k8s.bobby.sh). Render it the same way at 1200x630 pixels.
