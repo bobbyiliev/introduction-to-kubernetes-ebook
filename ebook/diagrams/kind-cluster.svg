@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f9e93"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="798.5" height="318.5" rx="14" fill="#fbfbf9" stroke="#e3e3df" stroke-width="1.5"/>
+
+  <g font-family="Inter, sans-serif" fill="#1f2328">
+    <!-- your computer -->
+    <rect x="20" y="20" width="760" height="280" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="36" y="47" font-size="16" font-weight="600">your computer</text>
+
+    <rect x="40" y="196" width="100" height="40" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="90" y="221" font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">kubectl</text>
+
+    <!-- Docker -->
+    <rect x="200" y="64" width="560" height="220" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="216" y="91" font-size="16" font-weight="600">Docker</text>
+    <text x="284" y="91" font-size="15" fill="#5b6270">each node is a container</text>
+
+    <!-- kind-control-plane -->
+    <rect x="216" y="106" width="200" height="162" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="316" y="134" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">kind-control-plane</text>
+    <text x="316" y="158" font-size="15" fill="#5b6270" text-anchor="middle">control plane node</text>
+    <rect x="232" y="184" width="168" height="64" rx="10" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="316" y="210" font-size="16" font-weight="600" text-anchor="middle">API server</text>
+    <text x="316" y="234" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">port 6443</text>
+
+    <!-- kind-worker -->
+    <rect x="430" y="106" width="150" height="162" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="505" y="134" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">kind-worker</text>
+    <text x="505" y="158" font-size="15" fill="#5b6270" text-anchor="middle">worker node</text>
+    <rect x="446" y="184" width="118" height="64" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="505" y="221" font-size="16" text-anchor="middle">your Pods</text>
+
+    <!-- kind-worker2 -->
+    <rect x="594" y="106" width="150" height="162" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="669" y="134" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">kind-worker2</text>
+    <text x="669" y="158" font-size="15" fill="#5b6270" text-anchor="middle">worker node</text>
+    <rect x="610" y="184" width="118" height="64" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="669" y="221" font-size="16" text-anchor="middle">your Pods</text>
+
+    <!-- kubectl to the API server -->
+    <line x1="142" y1="216" x2="230" y2="216" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  </g>
+</svg>

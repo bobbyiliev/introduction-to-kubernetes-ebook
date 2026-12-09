@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 464" width="800" height="464">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f9e93"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="798.5" height="462.5" rx="14" fill="#fbfbf9" stroke="#e3e3df" stroke-width="1.5"/>
+  <g font-family="Inter, sans-serif" fill="#1f2328">
+    <!-- kubectl -->
+    <rect x="20" y="112" width="110" height="40" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="75" y="137" font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">kubectl</text>
+
+    <!-- control plane -->
+    <rect x="164" y="20" width="616" height="196" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="180" y="46" font-size="16" font-weight="600">control plane</text>
+    <rect x="180" y="60" width="180" height="140" rx="10" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="270" y="126" font-size="17" font-weight="600" text-anchor="middle">API server</text>
+    <text x="270" y="150" font-size="15" fill="#5b6270" text-anchor="middle">front door</text>
+
+    <line x1="360" y1="80" x2="440" y2="80" stroke="#5b6270" stroke-width="2"/>
+    <line x1="360" y1="130" x2="440" y2="130" stroke="#5b6270" stroke-width="2"/>
+    <line x1="360" y1="180" x2="440" y2="180" stroke="#5b6270" stroke-width="2"/>
+
+    <rect x="440" y="60" width="324" height="40" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="456" y="86" font-size="16" font-weight="600">etcd</text>
+    <text x="748" y="86" font-size="15" fill="#5b6270" text-anchor="end">stores the state</text>
+    <rect x="440" y="110" width="324" height="40" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="456" y="136" font-size="16" font-weight="600">scheduler</text>
+    <text x="748" y="136" font-size="15" fill="#5b6270" text-anchor="end">picks a node</text>
+    <rect x="440" y="160" width="324" height="40" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="456" y="186" font-size="16" font-weight="600">controller manager</text>
+    <text x="748" y="186" font-size="15" fill="#5b6270" text-anchor="end">fixes differences</text>
+
+
+    <rect x="20" y="252" width="372" height="192" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="36" y="280" font-size="16" font-weight="600">worker node 1</text>
+    <rect x="36" y="300" width="170" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="121" y="323" font-size="15" text-anchor="middle">kubelet</text>
+    <rect x="36" y="346" width="170" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="121" y="369" font-size="15" text-anchor="middle">container runtime</text>
+    <rect x="36" y="392" width="170" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="121" y="415" font-size="15" text-anchor="middle">kube-proxy</text>
+    <rect x="224" y="323" width="70" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="259" y="346" font-size="15" text-anchor="middle">Pod</text>
+    <rect x="306" y="323" width="70" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="341" y="346" font-size="15" text-anchor="middle">Pod</text>
+    <rect x="224" y="369" width="70" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="259" y="392" font-size="15" text-anchor="middle">Pod</text>
+
+    <rect x="408" y="252" width="372" height="192" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="424" y="280" font-size="16" font-weight="600">worker node 2</text>
+    <rect x="424" y="300" width="170" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="509" y="323" font-size="15" text-anchor="middle">kubelet</text>
+    <rect x="424" y="346" width="170" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="509" y="369" font-size="15" text-anchor="middle">container runtime</text>
+    <rect x="424" y="392" width="170" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="509" y="415" font-size="15" text-anchor="middle">kube-proxy</text>
+    <rect x="612" y="323" width="70" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="647" y="346" font-size="15" text-anchor="middle">Pod</text>
+    <rect x="694" y="323" width="70" height="36" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="729" y="346" font-size="15" text-anchor="middle">Pod</text>
+
+    <!-- arrows on top of the boxes -->
+    <line x1="132" y1="132" x2="178" y2="132" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <!-- API server to kubelets -->
+    <line x1="200" y1="200" x2="200" y2="298" stroke="#1f9e93" stroke-width="2" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+    <path d="M340,200 V234 H568 V298" fill="none" stroke="#1f9e93" stroke-width="2" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+  </g>
+</svg>

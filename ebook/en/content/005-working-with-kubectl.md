@@ -55,7 +55,7 @@ NAME        READY   STATUS    RESTARTS   AGE
 notes-dev   1/1     Running   0          6s
 ```
 
-<!-- diagram: labels-selectors: three Pods with their labels, and the selector app=notes picking the two notes Pods -->
+![The selector app=notes picks the Pods notes-dev and notes-prod, which have the label app=notes, and skips the web Pod](../assets/images/labels-selectors.png)
 
 Selectors are how Kubernetes objects find each other: a Deployment finds its Pods with a selector, and so does a Service. You will see both in the next two chapters.
 

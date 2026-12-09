@@ -69,7 +69,7 @@ notes-b64646465-hrc2q   1/1     Running   0          5s    10.244.1.5   kind-wor
 notes-b64646465-s7ght   1/1     Running   0          5s    10.244.2.5   kind-worker    <none>           <none>
 ```
 
-<!-- diagram: deployment-replicaset-pods: the notes Deployment owns one ReplicaSet, which owns three Pods spread over kind-worker and kind-worker2 -->
+![The notes Deployment owns the ReplicaSet notes-b64646465, which owns three Pods spread over kind-worker and kind-worker2](../assets/images/deployment-replicaset-pods.png)
 
 The names show the chain. The ReplicaSet is named after the Deployment plus a hash of the Pod template, and each Pod adds a random suffix. The hash is also a label on every Pod, `pod-template-hash`, so each ReplicaSet can find its own Pods. The scheduler placed the Pods on the two worker nodes. You rarely work with ReplicaSets directly: you change the Deployment, and it manages the ReplicaSets for you.
 
@@ -141,7 +141,7 @@ notes-56ffbff584   3         3         3       1s
 notes-b64646465    0         0         0       2s
 ```
 
-<!-- diagram: rolling-update: the old ReplicaSet (notes 1.0) scaling down from 3 to 0 while the new ReplicaSet (notes 2.0) scales up from 0 to 3, one Pod at a time -->
+![During a rolling update each new notes:2.0 Pod starts before an old notes:1.0 Pod stops, so the old ReplicaSet goes from 3 Pods to 0 and the new one from 0 to 3 without ever having fewer than 3 Pods](../assets/images/rolling-update.png)
 
 Use `port-forward` from the Pods chapter to check the new version. `kubectl port-forward` also works with a Deployment, and it picks one of its Pods:
 

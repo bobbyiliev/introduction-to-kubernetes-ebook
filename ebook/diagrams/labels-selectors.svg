@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f9e93"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="798.5" height="298.5" rx="14" fill="#fbfbf9" stroke="#e3e3df" stroke-width="1.5"/>
+
+  <g font-family="Inter, sans-serif" fill="#1f2328">
+    <!-- selector -->
+    <rect x="40" y="110" width="200" height="90" rx="10" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="140" y="142" font-size="15" fill="#5b6270" text-anchor="middle">selector</text>
+    <text x="140" y="174" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600" text-anchor="middle">app=notes</text>
+
+    <!-- Pod notes-dev -->
+    <rect x="360" y="30" width="400" height="70" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="380" y="71" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">notes-dev</text>
+    <rect x="520" y="50" width="104" height="30" rx="8" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="572" y="70" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">app=notes</text>
+    <rect x="634" y="50" width="104" height="30" rx="8" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="686" y="70" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">env=dev</text>
+
+    <!-- Pod notes-prod -->
+    <rect x="360" y="120" width="400" height="70" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="380" y="161" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">notes-prod</text>
+    <rect x="520" y="140" width="104" height="30" rx="8" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="572" y="160" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">app=notes</text>
+    <rect x="634" y="140" width="104" height="30" rx="8" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="686" y="160" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">env=prod</text>
+
+    <!-- Pod web -->
+    <rect x="360" y="210" width="400" height="70" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="380" y="251" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">web</text>
+    <rect x="520" y="230" width="104" height="30" rx="8" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="572" y="250" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">app=web</text>
+    <rect x="634" y="230" width="104" height="30" rx="8" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="686" y="250" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">env=dev</text>
+    <text x="300" y="250" font-size="15" fill="#5b6270" text-anchor="middle">no match</text>
+
+    <!-- selector picks the notes Pods -->
+    <path d="M242,155 H300 V65 H356" fill="none" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <line x1="242" y1="155" x2="356" y2="155" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  </g>
+</svg>

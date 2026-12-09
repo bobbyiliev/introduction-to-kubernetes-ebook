@@ -13,7 +13,7 @@ A Kubernetes cluster has two kinds of machines:
 
 You never log in to a node to start a container. You send your manifests to the control plane, and the control plane tells the nodes what to run.
 
-<!-- diagram: cluster-architecture: kubectl talking to the API server; the control plane with API server, etcd, scheduler and controller manager; two worker nodes, each with kubelet, container runtime, kube-proxy and a few Pods -->
+![kubectl talks to the API server in the control plane, next to etcd, the scheduler and the controller manager, and the kubelet on each worker node talks to the API server too](../assets/images/cluster-architecture.png)
 
 ## The control plane
 

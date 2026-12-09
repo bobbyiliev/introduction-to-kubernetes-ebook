@@ -111,7 +111,7 @@ GREETING
 Hi
 ```
 
-<!-- diagram: config-to-pod: the notes-config ConfigMap and the postgres-credentials Secret, each feeding a Pod in two ways: as environment variables and as files in a mounted volume -->
+![The notes-config ConfigMap and the postgres-credentials Secret each reach a Pod in two ways, as environment variables and as files in a volume](../assets/images/config-to-pod.png)
 
 ## Updating a ConfigMap
 

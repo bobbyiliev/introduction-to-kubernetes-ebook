@@ -60,7 +60,7 @@ notes        ClusterIP   10.96.8.114   <none>        80/TCP    0s
 
 The `kubernetes` Service is created by the cluster and points to the API server. The cluster IP of `notes` stays the same for as long as the Service exists, however often its Pods change.
 
-<!-- diagram: clusterip-service: a client Pod sends a request to the notes Service (10.96.8.114:80), which forwards it to port 8080 of one of the three notes Pods selected by app=notes -->
+![A client Pod sends a request to port 80 of the notes Service at 10.96.8.114, which forwards it to port 8080 of one of the three Pods with the label app=notes](../assets/images/clusterip-service.png)
 
 ## Testing from a temporary Pod
 

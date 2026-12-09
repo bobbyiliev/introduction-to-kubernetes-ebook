@@ -109,7 +109,7 @@ kind-worker2         Ready    <none>          15s   v1.37.0
 
 If a node shows `NotReady`, wait a few seconds and run the command again. The nodes are Docker containers, and `docker ps` shows them as `kind-control-plane`, `kind-worker` and `kind-worker2`. This is the cluster used in the rest of the book. See the [kind configuration guide](https://kind.sigs.k8s.io/docs/user/configuration/) for other options.
 
-<!-- diagram: kind-cluster: your computer running Docker, with three containers inside (kind-control-plane, kind-worker, kind-worker2), and kubectl on your computer talking to the API server in kind-control-plane -->
+![kind runs the nodes kind-control-plane, kind-worker and kind-worker2 as Docker containers on your computer, and kubectl talks to the API server on port 6443 in kind-control-plane](../assets/images/kind-cluster.png)
 
 ## kubeconfig and contexts
 

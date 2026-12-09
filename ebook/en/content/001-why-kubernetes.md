@@ -53,7 +53,7 @@ The important line is `replicas: 3`. It says "I want three copies of the `notes:
 
 This is called a **declarative** approach: you declare the result, and the system finds the steps. The opposite is the **imperative** approach, where you run each step yourself (`docker run`, `docker stop`, and so on). The declarative approach is what makes Kubernetes reliable, because the work of fixing problems never stops.
 
-<!-- diagram: desired-state: a manifest with replicas 3 on the left, Kubernetes in the middle comparing it with the cluster, and three containers spread over three servers on the right, with one crashed container being replaced -->
+![A manifest with replicas: 3 goes to Kubernetes, which compares it with the cluster and starts a new notes container on server 2 to replace one that crashed](../assets/images/desired-state.png)
 
 ## What Kubernetes does for you
 

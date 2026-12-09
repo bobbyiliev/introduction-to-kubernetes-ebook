@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 472" width="800" height="472">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f9e93"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="798.5" height="470.5" rx="14" fill="#fbfbf9" stroke="#e3e3df" stroke-width="1.5"/>
+
+  <g font-family="Inter, sans-serif" fill="#1f2328">
+    <!-- client -->
+    <rect x="270" y="20" width="260" height="56" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="400" y="43" font-size="16" font-weight="600" text-anchor="middle">client</text>
+    <text x="400" y="65" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">Host: notes.example.com</text>
+
+    <!-- Gateway -->
+    <rect x="270" y="104" width="260" height="80" rx="10" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="400" y="128" font-size="15" fill="#5b6270" text-anchor="middle">Gateway</text>
+    <text x="400" y="152" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" text-anchor="middle">notes-gateway</text>
+    <text x="400" y="174" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">172.18.0.5 port 80</text>
+    <text x="250" y="149" font-size="15" fill="#5b6270" text-anchor="end">entry point</text>
+
+    <!-- GatewayClass -->
+    <rect x="600" y="104" width="180" height="80" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="690" y="128" font-size="15" fill="#5b6270" text-anchor="middle">GatewayClass</text>
+    <text x="690" y="152" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" text-anchor="middle">eg</text>
+    <text x="690" y="174" font-size="15" fill="#5b6270" text-anchor="middle">Envoy Gateway</text>
+    <line x1="531" y1="144" x2="599" y2="144" stroke="#5b6270" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="565" y="135" font-size="15" fill="#5b6270" text-anchor="middle">class</text>
+
+    <!-- HTTPRoute -->
+    <rect x="270" y="212" width="260" height="80" rx="10" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="400" y="236" font-size="15" fill="#5b6270" text-anchor="middle">HTTPRoute</text>
+    <text x="400" y="260" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" text-anchor="middle">notes</text>
+    <text x="400" y="282" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">notes.example.com</text>
+    <text x="250" y="257" font-size="15" fill="#5b6270" text-anchor="end">matches the host</text>
+
+    <!-- Service -->
+    <rect x="270" y="320" width="260" height="64" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="400" y="344" font-size="15" fill="#5b6270" text-anchor="middle">Service</text>
+    <text x="400" y="370" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" text-anchor="middle">notes</text>
+    <text x="250" y="357" font-size="15" fill="#5b6270" text-anchor="end">spreads requests</text>
+
+    <!-- Pods -->
+    <rect x="210" y="412" width="120" height="40" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="270" y="437" font-size="15" text-anchor="middle">notes Pod</text>
+    <rect x="340" y="412" width="120" height="40" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="400" y="437" font-size="15" text-anchor="middle">notes Pod</text>
+    <rect x="470" y="412" width="120" height="40" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="530" y="437" font-size="15" text-anchor="middle">notes Pod</text>
+
+    <!-- flow -->
+    <line x1="400" y1="78" x2="400" y2="100" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <line x1="400" y1="186" x2="400" y2="208" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <line x1="400" y1="294" x2="400" y2="316" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <line x1="360" y1="386" x2="284" y2="407" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <line x1="400" y1="386" x2="400" y2="408" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <line x1="440" y1="386" x2="516" y2="407" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  </g>
+</svg>
