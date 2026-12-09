@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 336" width="800" height="336">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="798.5" height="334.5" rx="14" fill="#fbfbf9" stroke="#e3e3df" stroke-width="1.5"/>
+
+  <g font-family="Inter, sans-serif" fill="#1f2328">
+    <!-- time arrow -->
+    <line x1="214" y1="70" x2="774" y2="70" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- old ReplicaSet -->
+    <rect x="20" y="92" width="180" height="90" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="36" y="122" font-size="16" font-weight="600">old ReplicaSet</text>
+    <text x="36" y="146" font-family="JetBrains Mono, monospace" font-size="15">notes:1.0</text>
+    <text x="36" y="168" font-size="15" fill="#5b6270">scales down 3 to 0</text>
+
+    <!-- new ReplicaSet -->
+    <rect x="20" y="198" width="180" height="90" rx="10" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="36" y="228" font-size="16" font-weight="600">new ReplicaSet</text>
+    <text x="36" y="252" font-family="JetBrains Mono, monospace" font-size="15">notes:2.0</text>
+    <text x="36" y="274" font-size="15" fill="#5b6270">scales up 0 to 3</text>
+
+    <text x="266.5" y="50" font-size="16" font-weight="600" text-anchor="middle">start</text>
+    <rect x="214" y="92" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="224.5" y="110" width="24" height="24" rx="5" fill="#ffffff" stroke="#5b6270" stroke-width="1.5"/>
+    <rect x="254.5" y="110" width="24" height="24" rx="5" fill="#ffffff" stroke="#5b6270" stroke-width="1.5"/>
+    <rect x="284.5" y="110" width="24" height="24" rx="5" fill="#ffffff" stroke="#5b6270" stroke-width="1.5"/>
+    <text x="266.5" y="164" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">3 Pods</text>
+    <rect x="214" y="198" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="224.5" y="216" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="254.5" y="216" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="284.5" y="216" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="266.5" y="270" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">0 Pods</text>
+    <text x="381.5" y="50" font-size="16" font-weight="600" text-anchor="middle">step 1</text>
+    <rect x="329" y="92" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="339.5" y="110" width="24" height="24" rx="5" fill="#ffffff" stroke="#5b6270" stroke-width="1.5"/>
+    <rect x="369.5" y="110" width="24" height="24" rx="5" fill="#ffffff" stroke="#5b6270" stroke-width="1.5"/>
+    <rect x="399.5" y="110" width="24" height="24" rx="5" fill="#ffffff" stroke="#5b6270" stroke-width="1.5"/>
+    <text x="381.5" y="164" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">3 Pods</text>
+    <rect x="329" y="198" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="339.5" y="216" width="24" height="24" rx="5" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <rect x="369.5" y="216" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="399.5" y="216" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="381.5" y="270" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">1 Pod</text>
+    <text x="496.5" y="50" font-size="16" font-weight="600" text-anchor="middle">step 2</text>
+    <rect x="444" y="92" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="454.5" y="110" width="24" height="24" rx="5" fill="#ffffff" stroke="#5b6270" stroke-width="1.5"/>
+    <rect x="484.5" y="110" width="24" height="24" rx="5" fill="#ffffff" stroke="#5b6270" stroke-width="1.5"/>
+    <rect x="514.5" y="110" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="496.5" y="164" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">2 Pods</text>
+    <rect x="444" y="198" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="454.5" y="216" width="24" height="24" rx="5" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <rect x="484.5" y="216" width="24" height="24" rx="5" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <rect x="514.5" y="216" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="496.5" y="270" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">2 Pods</text>
+    <text x="611.5" y="50" font-size="16" font-weight="600" text-anchor="middle">step 3</text>
+    <rect x="559" y="92" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="569.5" y="110" width="24" height="24" rx="5" fill="#ffffff" stroke="#5b6270" stroke-width="1.5"/>
+    <rect x="599.5" y="110" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="629.5" y="110" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="611.5" y="164" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">1 Pod</text>
+    <rect x="559" y="198" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="569.5" y="216" width="24" height="24" rx="5" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <rect x="599.5" y="216" width="24" height="24" rx="5" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <rect x="629.5" y="216" width="24" height="24" rx="5" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="611.5" y="270" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">3 Pods</text>
+    <text x="726.5" y="50" font-size="16" font-weight="600" text-anchor="middle">done</text>
+    <rect x="674" y="92" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="684.5" y="110" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="714.5" y="110" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="744.5" y="110" width="24" height="24" rx="5" fill="none" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="726.5" y="164" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">0 Pods</text>
+    <rect x="674" y="198" width="105" height="90" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+    <rect x="684.5" y="216" width="24" height="24" rx="5" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <rect x="714.5" y="216" width="24" height="24" rx="5" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <rect x="744.5" y="216" width="24" height="24" rx="5" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="726.5" y="270" font-family="JetBrains Mono, monospace" font-size="15" fill="#5b6270" text-anchor="middle">3 Pods</text>
+
+    <text x="494" y="316" font-size="15" fill="#5b6270" text-anchor="middle">a new Pod starts before an old one stops</text>
+  </g>
+</svg>

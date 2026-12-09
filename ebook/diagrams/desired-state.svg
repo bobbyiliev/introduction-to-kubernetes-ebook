@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 352" width="800" height="352">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6270"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f9e93"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="798.5" height="350.5" rx="14" fill="#fbfbf9" stroke="#e3e3df" stroke-width="1.5"/>
+
+  <g font-family="Inter, sans-serif" fill="#1f2328">
+    <!-- column captions -->
+    <text x="111" y="44" font-size="16" font-weight="600" text-anchor="middle">What you ask for</text>
+    <text x="326" y="44" font-size="16" font-weight="600" text-anchor="middle">Kubernetes</text>
+    <text x="625" y="44" font-size="16" font-weight="600" text-anchor="middle">What runs in the cluster</text>
+
+    <!-- manifest -->
+    <rect x="20" y="116" width="182" height="160" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="111" y="140" font-size="15" fill="#5b6270" text-anchor="middle">manifest</text>
+    <rect x="30" y="181" width="162" height="30" rx="6" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <g font-family="JetBrains Mono, monospace" font-size="15">
+      <text x="36" y="172">kind: Deployment</text>
+      <text x="36" y="202" font-weight="600">replicas: 3</text>
+      <text x="36" y="232">image: notes:1.0</text>
+      <text x="36" y="258" fill="#5b6270">...</text>
+    </g>
+
+    <!-- apply arrow -->
+    <line x1="204" y1="196" x2="260" y2="196" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <text x="232" y="186" font-size="15" fill="#5b6270" text-anchor="middle">apply</text>
+
+    <!-- Kubernetes compare box -->
+    <rect x="262" y="126" width="128" height="140" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="326" y="156" font-size="15" fill="#5b6270" text-anchor="middle">compares</text>
+    <g font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">
+      <text x="326" y="192">want 3</text>
+      <text x="326" y="218">have 2</text>
+    </g>
+    <text x="326" y="250" font-size="15" fill="#5b6270" text-anchor="middle">and fixes</text>
+
+    <!-- watch and fix arrows -->
+    <line x1="468" y1="150" x2="392" y2="150" stroke="#5b6270" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="430" y="140" font-size="15" fill="#5b6270" text-anchor="middle">watch</text>
+    <line x1="392" y1="214" x2="468" y2="214" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <text x="430" y="204" font-size="15" fill="#5b6270" text-anchor="middle">start 1</text>
+
+    <!-- cluster -->
+    <rect x="470" y="60" width="310" height="272" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5"/>
+
+    <rect x="484" y="76" width="282" height="72" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="500" y="117" font-size="16">server 1</text>
+    <rect x="590" y="92" width="80" height="40" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="630" y="117" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">notes</text>
+
+    <rect x="484" y="160" width="282" height="72" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="500" y="201" font-size="16">server 2</text>
+    <rect x="590" y="176" width="80" height="40" rx="8" fill="#f1f2f4" stroke="#9aa0a8" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="630" y="201" font-size="15" fill="#5b6270" text-anchor="middle">crashed</text>
+    <rect x="678" y="176" width="80" height="40" rx="8" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="718" y="201" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">notes</text>
+
+    <rect x="484" y="244" width="282" height="72" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="500" y="285" font-size="16">server 3</text>
+    <rect x="590" y="260" width="80" height="40" rx="8" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="630" y="285" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle">notes</text>
+  </g>
+</svg>

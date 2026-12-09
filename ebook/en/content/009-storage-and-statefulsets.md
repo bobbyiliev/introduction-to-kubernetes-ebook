@@ -98,7 +98,7 @@ hello from the first Pod
 
 The file survived because it lives in the volume, not in the Pod.
 
-<!-- diagram: pv-pvc-storageclass: a Pod uses a PVC, the StorageClass provisioner creates a PV for the PVC, and the PV points to real storage on a node or in the cloud -->
+![The pvc-demo Pod uses the demo-data PVC, which is bound to a PV that the standard StorageClass created, and the PV points to real storage on a node or in the cloud](../assets/images/pv-pvc-storageclass.png)
 
 The **access mode** says how a volume can be mounted. `ReadWriteOnce` (RWO) means read and write from one node, which is what most cloud disks support. `ReadWriteOncePod` (RWOP) limits it to a single Pod, `ReadOnlyMany` (ROX) allows many nodes to read, and `ReadWriteMany` (RWX) allows many nodes to write, which needs network storage such as NFS.
 

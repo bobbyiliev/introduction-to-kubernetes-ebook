@@ -237,7 +237,7 @@ GET /healthz 200
 
 `2/2` counts the sidecar too, and without `-c`, `kubectl logs` picks the app container. Delete the Pod with `kubectl delete -f notes-sidecar.yaml`. It takes about 30 seconds, because the shell in the checker ignores the stop signal and Kubernetes waits before it kills it. The Health Checks and Resources chapter explains this.
 
-<!-- diagram: pod-anatomy: one Pod with one IP address, holding an init container that runs first, then a sidecar container and the notes container side by side that reach each other on localhost -->
+![A Pod with one IP address, where the init container wait-for-db runs first, then the checker sidecar and the notes container run side by side and talk over localhost](../assets/images/pod-anatomy.png)
 
 ## Why you rarely create Pods by hand
 

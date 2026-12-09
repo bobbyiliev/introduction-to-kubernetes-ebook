@@ -12,7 +12,7 @@ The Gateway API splits the work into three objects, so that the people who run t
 - A **Gateway** is an entry point for traffic: an address with one or more **listeners** (a port and a protocol, such as HTTP on port 80). The controller creates a load balancer for it.
 - An **HTTPRoute** attaches to a Gateway and says where requests go, based on the host name, the path, headers and more. Application teams usually own the routes.
 
-<!-- diagram: gateway-api-objects: a client sends a request to the Gateway (created from GatewayClass eg), the HTTPRoute matches host notes.example.com and forwards it to the notes Service, which sends it to the notes Pods -->
+![A request for notes.example.com enters through the notes-gateway Gateway of class eg, and the notes HTTPRoute matches the host and sends it to the notes Service and its Pods](../assets/images/gateway-api-objects.png)
 
 The Gateway API object types are added to a cluster with **CustomResourceDefinitions** (CRDs), which teach the API server new kinds of objects, and a controller watches those objects and does the work. Many projects implement the Gateway API. This book uses Envoy Gateway, which runs the Envoy proxy.
 
