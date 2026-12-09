@@ -27,6 +27,25 @@ Released versions are on the [releases page](https://github.com/bobbyiliev/intro
 ## Chapters
 
 - [About the book](ebook/en/content/000-about-the-book.md)
+- [Why Kubernetes](ebook/en/content/001-why-kubernetes.md)
+- [How Kubernetes Works](ebook/en/content/002-how-kubernetes-works.md)
+- [Your First Cluster](ebook/en/content/003-your-first-cluster.md)
+- [Pods](ebook/en/content/004-pods.md)
+- [Working with kubectl](ebook/en/content/005-working-with-kubectl.md)
+- [Deployments](ebook/en/content/006-deployments.md)
+- [Services](ebook/en/content/007-services.md)
+- [ConfigMaps and Secrets](ebook/en/content/008-configmaps-and-secrets.md)
+- [Storage and StatefulSets](ebook/en/content/009-storage-and-statefulsets.md)
+- [Gateway API](ebook/en/content/010-gateway-api.md)
+- [Health Checks and Resources](ebook/en/content/011-health-checks-and-resources.md)
+- [Scaling](ebook/en/content/012-scaling.md)
+- [Jobs, CronJobs and DaemonSets](ebook/en/content/013-jobs-cronjobs-and-daemonsets.md)
+- [Helm and Kustomize](ebook/en/content/014-helm-and-kustomize.md)
+- [Debugging](ebook/en/content/015-debugging.md)
+- [Security](ebook/en/content/016-security.md)
+- [GitOps with Argo CD](ebook/en/content/017-gitops-with-argo-cd.md)
+- [A Managed Cluster](ebook/en/content/018-a-managed-cluster.md)
+- [Wrap Up](ebook/en/content/999-wrap-up.md)
 
 ## Sponsors
 
