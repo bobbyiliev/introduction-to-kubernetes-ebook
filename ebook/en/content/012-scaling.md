@@ -116,7 +116,7 @@ notes   Deployment/notes   cpu: 1%/50%   2         10        3          105s
 
 Every 15 seconds the HPA controller reads the metrics and computes the replicas it wants: the current replicas times the current usage divided by the target, rounded up. With 3 Pods at 190% and a target of 50%, it wants `3 * 190 / 50 = 11.4`, so 12 Pods, capped at `maxReplicas`. `kubectl autoscale deployment notes --cpu=50% --min=2 --max=10` creates the same HPA from the command line, but a file is easier to review and keep in Git.
 
-<!-- diagram: hpa-loop: metrics-server reads Pod CPU from the kubelets, the HPA compares it with the target and changes the replicas of the notes Deployment. -->
+![metrics-server reads the CPU use of the notes Pods from the kubelets, the notes HPA compares it with its 50% target and changes the replicas of the notes Deployment, which adds or removes Pods](../assets/images/hpa-loop.png)
 
 ## Watching it scale
 

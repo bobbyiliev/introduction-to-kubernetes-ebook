@@ -10,7 +10,7 @@ Every request to the API server comes from someone. People are users, and Kubern
 
 RBAC (role-based access control) then decides if the request is allowed. A **Role** lists the allowed verbs (`get`, `list`, `delete`) on resources (`pods`, `secrets`) in one namespace. A **ClusterRole** does the same for the whole cluster. A **RoleBinding** gives a Role or ClusterRole to users, groups or ServiceAccounts in one namespace, and a **ClusterRoleBinding** gives a ClusterRole in all namespaces. RBAC has no "deny" rules: anything not allowed is forbidden.
 
-<!-- diagram: rbac: a ServiceAccount is linked by a RoleBinding to a Role, which lists the verbs allowed on Pods in the default namespace -->
+![In the default namespace, the RoleBinding notes-viewer-pod-reader gives the Role pod-reader, which allows get, list and watch on pods and pods/log, to the ServiceAccount notes-viewer](../assets/images/rbac.png)
 
 A monitoring script should read the notes Pods and their logs, and nothing else. Save this as `rbac.yaml`:
 
