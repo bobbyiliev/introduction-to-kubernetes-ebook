@@ -205,6 +205,15 @@ notes:1.0   5c5e1e59b954        241MB         53.3MB
 notes:2.0   8d760f190ebc        241MB         53.3MB
 ```
 
+The same two images are also published on GitHub Container Registry, for `amd64` and `arm64`. If you do not want to build them, pull them instead and give them the short names this book uses:
+
+```bash
+docker pull ghcr.io/bobbyiliev/notes:1.0
+docker pull ghcr.io/bobbyiliev/notes:2.0
+docker tag ghcr.io/bobbyiliev/notes:1.0 notes:1.0
+docker tag ghcr.io/bobbyiliev/notes:2.0 notes:2.0
+```
+
 The images are in your local Docker, but the kind nodes have their own container runtime and cannot see them. Without the next step, Kubernetes would try to download `notes:1.0` from Docker Hub and fail. `kind load docker-image` copies an image into every node of the cluster:
 
 ```bash
