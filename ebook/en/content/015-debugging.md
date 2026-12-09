@@ -13,7 +13,7 @@ When something does not work, go through these steps in order:
 3. `kubectl logs NAME` shows what the application printed. `kubectl logs NAME --previous` shows the logs of the container that ran before the last restart, which is where a crash message usually is.
 4. `kubectl get events` shows the events of all objects in the namespace, when you do not know which Pod to look at.
 
-<!-- diagram: debug-flow: a decision tree from the Pod status (Pending, ImagePullBackOff, CrashLoopBackOff, CreateContainerConfigError, Running but not ready) to the command that shows the cause -->
+![Start with kubectl get pods, then use the status to pick the next command: kubectl logs NAME --previous for CrashLoopBackOff, and kubectl describe pod NAME for Pending, ImagePullBackOff, CreateContainerConfigError and a Running Pod that is not ready](../assets/images/debug-flow.png)
 
 ## Pending: the Pod cannot be scheduled
 

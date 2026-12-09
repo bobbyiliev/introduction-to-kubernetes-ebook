@@ -15,7 +15,7 @@ In a managed cluster, the provider runs the control plane: the API server, etcd,
 
 You still own everything inside the cluster: your Deployments, Services, Secrets, RBAC rules and their security.
 
-<!-- diagram: managed-cluster: the provider runs the control plane and creates nodes, load balancers and volumes, while you manage the workloads with kubectl -->
+![The provider runs the control plane and creates the nodes of the node pool, load balancers and block storage volumes, while you manage your workloads with kubectl](../assets/images/managed-cluster.png)
 
 ## Install and set up doctl
 

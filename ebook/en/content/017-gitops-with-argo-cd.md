@@ -8,7 +8,7 @@ You need the kind cluster with the `notes:1.0` and `notes:2.0` images loaded, fr
 
 With GitOps, the desired state of the cluster is written down as YAML in a Git repository. A change to the cluster is a commit: you review it in a pull request, and Git keeps the history of who changed what and why. An agent in the cluster pulls the repository and applies it, so nobody runs `kubectl apply` by hand and your CI system does not need the cluster's credentials. The agent keeps comparing the cluster with Git, and when they differ, it reports it or fixes it. This is the reconcile loop from the How Kubernetes Works chapter, one level up: Git holds the desired state, and Argo CD is the controller.
 
-<!-- diagram: gitops-flow: a developer pushes a commit to GitHub, Argo CD in the cluster pulls the repository and applies the change to the notes Deployment -->
+![A developer pushes a commit to the notes-deploy repository on GitHub, and Argo CD in the cluster pulls the repository and applies the change to the notes Deployment in notes-dev](../assets/images/gitops-flow.png)
 
 ## Put notes-deploy in Git
 

@@ -147,7 +147,7 @@ To release notes 2.0, run `helm upgrade notes ./notes-chart -n notes-helm --set 
 
 **Kustomize** works without templates. You keep plain YAML in a **base**, and each environment has an **overlay** that lists its changes. Kustomize is built into `kubectl`. For the notes app, create a `notes-deploy` folder with a `base` folder (`kustomization.yaml`, `deployment.yaml` and `service.yaml`) and two overlays, `overlays/dev` and `overlays/prod`, each with a `kustomization.yaml`.
 
-<!-- diagram: kustomize-overlays: the base files feed the dev overlay (namespace notes-dev, 1 replica) and the prod overlay (namespace notes-prod, 3 replicas, greeting Welcome), and kubectl apply -k sends each result to the cluster. -->
+![The base files feed the dev overlay, with namespace notes-dev and 1 replica, and the prod overlay, with namespace notes-prod, 3 replicas and the greeting Welcome, and kubectl apply -k sends each result to the cluster](../assets/images/kustomize-overlays.png)
 
 `base/deployment.yaml` is a short notes Deployment with one replica that reads its settings from the `notes-config` ConfigMap. Add the probes and resources from the Health Checks and Resources chapter when you use it for real:
 

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f9e93"/>
+    </marker>
+  </defs>
+  <rect x="0.75" y="0.75" width="798.5" height="258.5" rx="14" fill="#fbfbf9" stroke="#e3e3df" stroke-width="1.5"/>
+
+  <g font-family="Inter, sans-serif" fill="#1f2328">
+    <!-- namespace -->
+    <rect x="20" y="20" width="760" height="220" rx="10" fill="#f1f2f4" stroke="#c9ccd1" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="36" y="46" font-size="16" font-weight="600">namespace <tspan font-family="JetBrains Mono, monospace">default</tspan></text>
+
+    <!-- ServiceAccount -->
+    <rect x="36" y="66" width="160" height="130" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="116" y="122" font-size="15" fill="#5b6270" text-anchor="middle">ServiceAccount</text>
+    <text x="116" y="148" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">notes-viewer</text>
+    <text x="116" y="222" font-size="15" fill="#5b6270" text-anchor="middle">who</text>
+
+    <!-- RoleBinding -->
+    <rect x="250" y="66" width="240" height="130" rx="10" fill="#e3f7f5" stroke="#1f9e93" stroke-width="1.5"/>
+    <text x="370" y="122" font-size="15" fill="#5b6270" text-anchor="middle">RoleBinding</text>
+    <text x="370" y="148" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">notes-viewer-pod-reader</text>
+    <text x="370" y="222" font-size="15" fill="#5b6270" text-anchor="middle">gives the Role to the account</text>
+
+    <!-- Role -->
+    <rect x="544" y="66" width="220" height="130" rx="10" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"/>
+    <text x="654" y="92" font-size="15" fill="#5b6270" text-anchor="middle">Role</text>
+    <text x="654" y="116" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" text-anchor="middle">pod-reader</text>
+    <line x1="560" y1="130" x2="748" y2="130" stroke="#e3e3df" stroke-width="1.5"/>
+    <text x="560" y="156" font-size="15" fill="#5b6270">on <tspan font-family="JetBrains Mono, monospace" fill="#1f2328">pods, pods/log</tspan></text>
+    <text x="560" y="180" font-size="15" fill="#5b6270">allow <tspan font-family="JetBrains Mono, monospace" fill="#1f2328">get, list, watch</tspan></text>
+    <text x="654" y="222" font-size="15" fill="#5b6270" text-anchor="middle">what is allowed</text>
+
+    <!-- arrows -->
+    <line x1="198" y1="131" x2="246" y2="131" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <line x1="492" y1="131" x2="540" y2="131" stroke="#1f9e93" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  </g>
+</svg>
