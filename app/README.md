@@ -9,6 +9,8 @@ docker build -t notes:1.0 .
 docker build --build-arg APP_VERSION=2.0 -t notes:2.0 .
 ```
 
+The images are also published on GitHub Container Registry for `amd64` and `arm64`, as `ghcr.io/bobbyiliev/notes:1.0` and `ghcr.io/bobbyiliev/notes:2.0`. The [notes image workflow](../.github/workflows/notes-image.yml) builds them again when this folder changes.
+
 ## Endpoints
 
 | Path | What it does |
