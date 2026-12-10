@@ -1,0 +1,32 @@
+{
+  "front": "../cover/cover.html",
+  "accent": "#2ec4b6",
+  "front_replace": {
+    "OPEN-SOURCE EBOOK": "OPEN-SOURCE BOOK"
+  },
+  "spine": [
+    "Introduction to",
+    "Kubernetes"
+  ],
+  "author": "Bobby Iliev",
+  "website": "bobbyiliev.com",
+  "headline": [
+    "Run your apps",
+    "on a cluster."
+  ],
+  "blurb": [
+    "This book teaches you how to run applications on Kubernetes. You create a cluster on your own computer and deploy a small web app step by step, then scale it, keep it healthy and find out what went wrong when it fails.",
+    "You should know the basics of containers. Every command in the book was run on Kubernetes 1.37 with kind, kubectl and Helm 4, and the output you see is real."
+  ],
+  "learn": [
+    "Pods and Deployments",
+    "Services and Gateway API",
+    "ConfigMaps and Secrets",
+    "Storage and StatefulSets",
+    "Health checks and scaling",
+    "Helm and Kustomize",
+    "Debugging and security",
+    "GitOps with Argo CD"
+  ],
+  "author_bio": "Bobby Iliev has worked as a Linux DevOps Engineer since 2014. A Linux lover and a supporter of open source, he shares what he learns at bobbyiliev.com."
+}
